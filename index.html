@@ -137,8 +137,8 @@
             align-items: center;
             justify-content: center;
             background: #000;
-            padding: 80px 20px 0;
-            /* Added top padding to clear fixed nav */
+            padding: 3rem 20px 0;
+            /* Added top padding to shift content down */
             box-sizing: border-box;
         }
 
@@ -233,15 +233,17 @@
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            padding: 3.5rem 2.5rem;
-            border-radius: 30px;
+            padding: 2rem 2rem;
+            border-radius: 25px;
             border: 2px solid rgba(255, 215, 0, 0.4);
             /* Increased thickness and opacity */
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
             animation: fadeInUp 1.2s ease-out;
             pointer-events: auto;
             width: 100%;
-            max-width: 700px;
+            max-width: 500px;
+            margin: 0 auto;
+            /* Added to center horizontally */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -261,9 +263,9 @@
 
         .hero-logo {
             width: 100%;
-            max-width: 180px;
+            max-width: 140px;
             height: auto;
-            margin: 0 auto 1.5rem auto;
+            margin: 0 auto 1rem auto;
             display: block;
             filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
             flex-shrink: 0;
@@ -271,14 +273,14 @@
 
         .hero-title {
             font-family: 'Cinzel', serif;
-            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
             color: #f5f5dc;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
             /* Increased margin since tagline is gone */
             text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
             line-height: 1.2;
             position: relative;
-            padding-bottom: 1rem;
+            padding-bottom: 0.8rem;
             letter-spacing: 2px;
         }
 
@@ -298,13 +300,13 @@
             display: inline-block;
             background: linear-gradient(135deg, #ffd700 0%, #cdaa6c 100%);
             color: #1c120c;
-            padding: 0.9rem 2.2rem;
+            padding: 0.8rem 2rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             transition: all 0.3s ease;
             box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
             border: none;
@@ -318,11 +320,52 @@
             background: linear-gradient(135deg, #f5f5dc 0%, #ffd700 100%);
         }
 
+
+        /* Responsive Design for Hero */
+        @media (max-width: 768px) {
+            .hero-content-box {
+                padding: 2rem 1.5rem;
+                max-width: 90%;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content-box {
+                padding: 1.5rem 1rem;
+                border-width: 1px;
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .hero-logo {
+                max-width: 100px;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .hero-cta {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.8rem;
+            }
+        }
+
         /* Section Styling */
         section {
             padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+            width: 100%;
+        }
+
+        .section-inner {
             max-width: 1200px;
             margin: 0 auto;
+            width: 100%;
         }
 
         section h2 {
@@ -384,7 +427,7 @@
         .home-glass-box {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(10px);
-            padding: 3rem;
+            padding: 2rem;
             border-radius: 30px;
             border: 1px solid rgba(139, 69, 19, 0.1);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
@@ -392,28 +435,28 @@
 
         .home-text h3 {
             font-family: 'Cinzel', serif;
-            font-size: 2.2rem;
+            font-size: 1.8rem;
             color: #5d2e0c;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             line-height: 1.3;
         }
 
         .home-text p {
-            font-size: 1.15rem;
-            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            margin-bottom: 1rem;
             color: #4a3728;
-            line-height: 1.7;
+            line-height: 1.6;
         }
 
         .home-info-highlight {
             border-top: 2px solid #ffd700;
-            padding-top: 1.5rem;
-            margin-top: 2rem;
+            padding-top: 1rem;
+            margin-top: 1.5rem;
         }
 
         .home-info-highlight p {
-            margin-bottom: 0.5rem;
-            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -427,7 +470,7 @@
 
         .feature-card {
             background: white;
-            padding: 2.5rem;
+            padding: 1.5rem;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(139, 69, 19, 0.08);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -436,8 +479,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.2rem;
+            justify-content: center;
+            gap: 0.5rem;
             height: 100%;
+            min-height: 120px;
         }
 
         .feature-card p {
@@ -479,15 +524,19 @@
 
         .feature-card h4 {
             color: #5d2e0c;
-            margin-bottom: 0.5rem;
-            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+            font-size: 1.25rem;
             font-family: 'Cinzel', serif;
         }
 
         .feature-card p {
             font-size: 0.95rem;
             color: #6b5a4d;
-            line-height: 1.5;
+            line-height: 1.4;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* Drinks Menu Section */
@@ -835,38 +884,30 @@
         .contact-form-glass {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(15px);
-            padding: 3.5rem;
+            padding: 2.5rem;
             border-radius: 30px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
         }
 
+        .contact-form-glass {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .contact-form-glass textarea {
+            flex-grow: 1;
+        }
+
         .contact-item {
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.5rem;
             display: flex;
             gap: 1.5rem;
             align-items: flex-start;
         }
 
-        .contact-item-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 215, 0, 0.1);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffd700;
-            flex-shrink: 0;
-            transition: all 0.3s ease;
-        }
 
-        .contact-item:hover .contact-item-icon {
-            background: #ffd700;
-            color: #2c2c2c;
-            transform: scale(1.1) rotate(10deg);
-        }
 
         .contact-item h4 {
             color: #ffd700;
@@ -1241,7 +1282,7 @@
             display: flex;
             justify-content: center;
             gap: 1.5rem;
-            margin: 1.5rem 0;
+            margin: 0.8rem 0;
         }
 
         .social-icon {
@@ -1261,8 +1302,6 @@
         .social-icon:hover {
             background: #ffd700;
             color: #2c2c2c;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
             border-color: #ffd700;
         }
 
@@ -1276,38 +1315,30 @@
         footer {
             background: linear-gradient(rgba(28, 18, 12, 0.98), rgba(28, 18, 12, 0.98)), url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
             color: #fdf5e6;
-            padding: 5rem 2rem 2rem;
+            padding: 2rem 1.5rem 1.5rem;
             border-top: 3px solid #ffd700;
             position: relative;
         }
 
         .footer-container {
-            max-width: 1200px;
+            max-width: 600px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
         }
 
         .footer-column {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0;
             transition: all 0.3s ease;
-        }
-
-        .footer-column:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 215, 0, 0.2);
-            transform: translateY(-5px);
         }
 
         .footer-column h4 {
             color: #ffd700;
             font-family: 'Cinzel', serif;
             font-size: 1.4rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             position: relative;
             padding-bottom: 0.8rem;
         }
@@ -1350,17 +1381,17 @@
         .footer-column p {
             opacity: 0.8;
             line-height: 1.6;
-            margin-bottom: 1.2rem;
+            margin-bottom: 0.5rem;
             font-size: 0.95rem;
         }
 
         .footer-bottom {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
             text-align: center;
             font-size: 0.9rem;
-            opacity: 0.6;
+            opacity: 0.7;
         }
 
         @media (max-width: 992px) {
@@ -1388,7 +1419,7 @@
             }
 
             .footer-column {
-                padding: 1.5rem 1rem;
+                padding: 0.5rem 1rem;
             }
         }
     </style>
@@ -1436,75 +1467,50 @@
 
     <!-- Home Section -->
     <section id="home">
-        <h2 class="menu-category-title" style="margin-bottom: 4rem;">
-            <span>Willkommen</span>
-            Welcome to Bären Haus
-        </h2>
-        <div class="home-content">
-            <div class="home-glass-box">
-                <div class="home-text">
-                    <h3>Authentic German Cuisine & Beer House</h3>
-                    <p>Located in the heart of Leavenworth, Bären Haus brings the warmth and tradition of Bavaria to
-                        Washington State. Our cozy, brick-walled space offers an authentic German dining experience
-                        featuring traditional dishes, imported beers, and live music on weekends.</p>
+        <div class="section-inner">
+            <h2 class="menu-category-title" style="margin-bottom: 4rem;">
+                <span>Willkommen</span>
+                Welcome to Bären Haus
+            </h2>
+            <div class="home-content">
+                <div class="home-glass-box">
+                    <div class="home-text">
+                        <h3>Authentic German Cuisine & Beer House</h3>
+                        <p>Located in the heart of Leavenworth, Bären Haus brings the warmth and tradition of Bavaria to
+                            Washington State. Our cozy, brick-walled space offers an authentic German dining experience
+                            featuring traditional dishes, imported beers, and live music on weekends.</p>
 
-                    <div class="home-info-highlight">
-                        <p>
-                            <span class="material-symbols-outlined" style="color: #ffd700;">location_on</span>
-                            901 Front St, Leavenworth, WA 98826
-                        </p>
-                        <p>
-                            <span class="material-symbols-outlined" style="color: #ffd700;">call</span>
-                            +1 509-548-4535
-                        </p>
-                        <p>
-                            <span class="material-symbols-outlined" style="color: #ffd700;">schedule</span>
-                            Opens Friday at 11:00 AM
-                        </p>
+                        <div class="home-info-highlight">
+                            <p>
+                                901 Front St, Leavenworth, WA 98826
+                            </p>
+                            <p>
+                                +1 509-548-4535
+                            </p>
+                            <p>
+                                Opens Friday at 11:00 AM
+                            </p>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="features">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12,2L4,5V11C4,16.55 7.84,21.74 12,23C16.16,21.74 20,16.55 20,11V5L12,2M12,4.4L18,6.6V11C18,15.15 15.42,19.23 12,20.4C8.58,19.23 6,15.15 6,11V6.6L12,4.4M12,7C10.34,7 9,8.34 9,10C9,11.66 10.34,13 12,13C13.66,13 15,11.66 15,10C15,8.34 13.66,7 12,7Z" />
-                        </svg>
+                <div class="features">
+                    <div class="feature-card">
+                        <h4>Traditional Bavarian</h4>
+                        <p>Authentic German dishes prepared with time-honored recipes</p>
                     </div>
-                    <h4>Traditional Bavarian</h4>
-                    <p>Authentic German dishes prepared with time-honored recipes</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12,3V12.26C11.5,12.09 11,12 10.5,12C8,12 6,14 6,16.5C6,19 8,21 10.5,21C13,21 15,19 15,16.5V6H19V3H12M10.5,19C9.1,19 8,17.9 8,16.5C8,15.1 9.1,14 10.5,14C11.9,14 13,15.1 13,16.5C13,17.9 11.9,19 10.5,19Z" />
-                        </svg>
+                    <div class="feature-card">
+                        <h4>Live Music</h4>
+                        <p>Enjoy live performances every weekend</p>
                     </div>
-                    <h4>Live Music</h4>
-                    <p>Enjoy live performances every weekend</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M7.5,2C5.57,2 4,3.57 4,5.5V14.5A3.5,3.5 0 0,0 7.5,18H16.5A3.5,3.5 0 0,0 20,14.5V5.5C20,3.57 18.43,2 16.5,2H7.5M7.5,4H16.5C17.33,4 18,4.67 18,5.5V14.5C18,15.33 17.33,16 16.5,16H7.5C6.67,16 6,15.33 6,14.5V5.5C6,4.67 6.67,4 7.5,4M7,6V8H17V6H7M7,10V12H17V10H7M7,14V16H13V14H7Z" />
-                        </svg>
+                    <div class="feature-card">
+                        <h4>Imported Beers</h4>
+                        <p>Extensive selection of German beers and wines</p>
                     </div>
-                    <h4>Imported Beers</h4>
-                    <p>Extensive selection of German beers and wines</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M16 17V19H2V17S2 13 9 13 16 17 16 17M12.5 7.5A3.5 3.5 0 1 0 9 11A3.5 3.5 0 0 0 12.5 7.5M15.94 13A5.32 5.32 0 0 1 18 17V19H22V17S22 13.37 15.94 13M15 4A3.39 3.39 0 0 0 13.07 4.59A5 5 0 0 1 13.07 10.41A3.39 3.39 0 0 0 15 11A3.5 3.5 0 0 0 15 4Z" />
-                        </svg>
+                    <div class="feature-card">
+                        <h4>Large Groups</h4>
+                        <p>Perfect for gatherings and celebrations</p>
                     </div>
-                    <h4>Large Groups</h4>
-                    <p>Perfect for gatherings and celebrations</p>
                 </div>
             </div>
         </div>
@@ -1512,296 +1518,317 @@
 
     <!-- Main Menu Section -->
     <section id="main-menu">
+        <div class="section-inner">
 
 
-        <h2 class="menu-category-title">
-            <span>Our Traditional</span>
-            German Entrees
-        </h2>
+            <h2 class="menu-category-title">
+                <span>Our Traditional</span>
+                German Entrees
+            </h2>
 
-        <div
-            style="background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(5px); padding: 1.5rem; border-radius: 15px; margin-bottom: 3rem; border: 1px solid rgba(139, 69, 19, 0.1); max-width: 800px; margin-left: auto; margin-right: auto;">
-            <p style="text-align: center; color: #5d2e0c; font-style: italic; font-size: 1.1rem; line-height: 1.6;">
-                "All entrees are served with red cabbage, sauerkraut, freshly baked bread, and seasoned German fried
-                potatoes."
-            </p>
+            <div
+                style="background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(5px); padding: 1.5rem; border-radius: 15px; margin-bottom: 3rem; border: 1px solid rgba(139, 69, 19, 0.1); max-width: 800px; margin-left: auto; margin-right: auto;">
+                <p style="text-align: center; color: #5d2e0c; font-style: italic; font-size: 1.1rem; line-height: 1.6;">
+                    "All entrees are served with red cabbage, sauerkraut, freshly baked bread, and seasoned German fried
+                    potatoes."
+                </p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="special-badge">Must Try</div>
+                    <h3>Schnitzel</h3>
+                    <p>A true old world delight of lean pork, hand pounded to perfect tender consistency, breaded and
+                        pan-seared to perfection. Fantastic!</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Jaeger Schnitzel</h3>
+                    <p>Our breaded, pan-seared schnitzel smothered with our mushroom pan gravy.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Schnitzel Cordon Bleu</h3>
+                    <p>Our breaded, pan-seared schnitzel layered with Swiss cheese and Black Forest Ham.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Kohl Roulade</h3>
+                    <p>Cabbage leaves stuffed with seasoned ground sirloin, pork, and rice, topped with marinara.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Sauerbraten</h3>
+                    <p>A method of preparing roast beef that dates back centuries. Choice beef marinated in a special
+                        brine
+                        and slow cooked to keep tender and retain the flavor. Served with our own sweet and tangy brown
+                        gravy.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Bratwurst Platter</h3>
+                    <p>A sausage-lover's favorite. Two thick, pork sausages famous for their mild but tasty seasoning.
+                        The
+                        perfect complement for a robust German beer.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>German Sausage Platter</h3>
+                    <p>Another beer-lover's favorite. This platter features two moderately spiced German sausages
+                        carefully
+                        smoked for 24 hours. Delicious!</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Combination Platter</h3>
+                    <p>The best of both worlds. Enjoy one each of our German sausage and bratwurst.</p>
+                </div>
+                <div class="menu-item">
+                    <div class="special-badge">Chef's Choice</div>
+                    <h3>Beef Rouladen</h3>
+                    <p>One of the true specialties of the house. We cut choice Angus beef into thin slices, lay in a
+                        healthy
+                        portion of bacon, onion, carrot, pickles and spices then "roul" the beef up and slow cook it to
+                        a
+                        mouth watering perfection topped with Baren Haus gravy.</p>
+                </div>
+            </div>
+
+
+            <h2 class="menu-category-title">
+                <span>Haus Specialty</span>
+                German Sandwiches
+            </h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h3>Rueben Sandwich</h3>
+                    <p>Our Haus Specialty. Seasoned corned beef on top of our Haus made rye bread, Baren Haus
+                        sauerkraut,
+                        thousand island dressing and melted Swiss cheese. Served with fries.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Schnitzel Sandwich</h3>
+                    <p>Our Haus made Schnitzel on a French roll with sauerkraut grilled onions and Swiss cheese. Served
+                        with
+                        seasoned German fried potatoes.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Sausage Sandwich</h3>
+                    <p>Your choice of a Bratwurst or German sausage served open on a French roll and topped with
+                        sauerkraut.
+                        Served with Seasoned German fried potatoes.</p>
+                </div>
+            </div>
+
+
+            <h2 class="menu-category-title">
+                <span>Charbroiler</span>
+                Burgers & Sandwiches
+            </h2>
+            <div
+                style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <p style="text-align: center; color: #666; font-size: 0.95rem;">
+                    All items served with mayo, lettuce, tomato, onion and pickle on the side. Served with fries.
+                    (Gluten-free bun available upon request on chicken sandwich and burgers)
+                </p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h3>Baren Haus Burger</h3>
+                    <p>Half pound lean ground sirloin on a brioche bun. Add Swiss or cheddar cheese (extra cost)</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Black Forest Burger</h3>
+                    <p>Half pound burger topped with Black Forest Ham and Swiss cheese.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Mushroom Swiss Burger</h3>
+                    <p>Our half pound burger topped with sautéed mushrooms and Swiss cheese.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Grilled Chicken Sandwich</h3>
+                    <p>Marinated chicken breast served on a brioche bun.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Steak Sandwich</h3>
+                    <p>8oz New York Strip cooked to your liking served on a French roll.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Veggie Burger</h3>
+                    <p>A healthy alternative featuring ingredients of a plant-based burger served on a brioche bun with
+                        mayo.</p>
+                </div>
+            </div>
+
+
+            <h2 class="menu-category-title">
+                <span>Premium Selection</span>
+                Steak & Chicken
+            </h2>
+            <div
+                style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <p style="text-align: center; color: #666; font-size: 0.95rem;">
+                    All steak and chicken entrees are served with grilled vegetables, fresh bread, a Haus salad (Ranch,
+                    blue
+                    cheese, Italian, thousand, balsamic vinaigrette or honey mustard) and your choice of a baked potato,
+                    German fries, or French fries
+                </p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h3>Chicken</h3>
+                    <p>Marinated chicken breast grilled to perfection served with sautéed vegetables, and choice of
+                        French
+                        fries, German fries or baked potato.</p>
+                </div>
+                <div class="menu-item">
+                    <h3>16oz Rib-Eye Steak</h3>
+                    <p>Our ribeye steak, recognized for the marbling that runs throughout the steak slowly melts during
+                        the
+                        broiling process and is rubbed with a slightly spicy blend of spices.</p>
+                </div>
+            </div>
+
+
+            <h2 class="menu-category-title">
+                <span>Italian Influence</span>
+                Pasta Classics
+            </h2>
+            <div
+                style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <p style="text-align: center; color: #666; font-size: 0.95rem;">
+                    All pasta is served with fresh bread and Haus salad. (Ranch, blue cheese, Italian, thousand,
+                    Balsamic
+                    vinaigrette or honey mustard)
+                </p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <h3>Spaghetti</h3>
+                    <p>Choose from: Meat Sauce, Mushroom Sauce, Marinara Sauce, or Myzithra Cheese. Try any two sauces
+                        side
+                        by side!</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Lasagna</h3>
+                    <p>One of our specialties layered with our Haus made meat sauce and layered with parmesan and
+                        ricotta
+                        cheese.</p>
+                </div>
+            </div>
+
+
+            <h2 class="menu-category-title">
+                <span>Freshly Baked</span>
+                Stone Oven Pizza
+            </h2>
+            <div
+                style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                <p style="text-align: center; color: #666; font-size: 0.95rem;">
+                    10" gluten–free crust or 12" cauliflower crust available on any 12" pizza option at no additional
+                    charge
+                </p>
+            </div>
+            <div class="menu-grid">
+
+                <div class="menu-item">
+                    <h3>Haus Combo</h3>
+                    <p>Italian Sausage, Pepperoni, salami, and mushrooms</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Chef Special</h3>
+                    <p>Pepperoni, salami, black olives, onions, mushrooms, green pepper and Italian sausage</p>
+                </div>
+                <div class="menu-item">
+                    <h3>Baren Haus Special</h3>
+                    <p>Canadian Bacon, pepperoni, mushroom, onions, black olives, and Italian Sausage</p>
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
         </div>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <div class="special-badge">Must Try</div>
-                <h3>Schnitzel</h3>
-                <p>A true old world delight of lean pork, hand pounded to perfect tender consistency, breaded and
-                    pan-seared to perfection. Fantastic!</p>
-            </div>
-            <div class="menu-item">
-                <h3>Jaeger Schnitzel</h3>
-                <p>Our breaded, pan-seared schnitzel smothered with our mushroom pan gravy.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Schnitzel Cordon Bleu</h3>
-                <p>Our breaded, pan-seared schnitzel layered with Swiss cheese and Black Forest Ham.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Kohl Roulade</h3>
-                <p>Cabbage leaves stuffed with seasoned ground sirloin, pork, and rice, topped with marinara.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Sauerbraten</h3>
-                <p>A method of preparing roast beef that dates back centuries. Choice beef marinated in a special brine
-                    and slow cooked to keep tender and retain the flavor. Served with our own sweet and tangy brown
-                    gravy.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Bratwurst Platter</h3>
-                <p>A sausage-lover's favorite. Two thick, pork sausages famous for their mild but tasty seasoning. The
-                    perfect complement for a robust German beer.</p>
-            </div>
-            <div class="menu-item">
-                <h3>German Sausage Platter</h3>
-                <p>Another beer-lover's favorite. This platter features two moderately spiced German sausages carefully
-                    smoked for 24 hours. Delicious!</p>
-            </div>
-            <div class="menu-item">
-                <h3>Combination Platter</h3>
-                <p>The best of both worlds. Enjoy one each of our German sausage and bratwurst.</p>
-            </div>
-            <div class="menu-item">
-                <div class="special-badge">Chef's Choice</div>
-                <h3>Beef Rouladen</h3>
-                <p>One of the true specialties of the house. We cut choice Angus beef into thin slices, lay in a healthy
-                    portion of bacon, onion, carrot, pickles and spices then "roul" the beef up and slow cook it to a
-                    mouth watering perfection topped with Baren Haus gravy.</p>
-            </div>
-        </div>
-
-
-        <h2 class="menu-category-title">
-            <span>Haus Specialty</span>
-            German Sandwiches
-        </h2>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <h3>Rueben Sandwich</h3>
-                <p>Our Haus Specialty. Seasoned corned beef on top of our Haus made rye bread, Baren Haus sauerkraut,
-                    thousand island dressing and melted Swiss cheese. Served with fries.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Schnitzel Sandwich</h3>
-                <p>Our Haus made Schnitzel on a French roll with sauerkraut grilled onions and Swiss cheese. Served with
-                    seasoned German fried potatoes.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Sausage Sandwich</h3>
-                <p>Your choice of a Bratwurst or German sausage served open on a French roll and topped with sauerkraut.
-                    Served with Seasoned German fried potatoes.</p>
-            </div>
-        </div>
-
-
-        <h2 class="menu-category-title">
-            <span>Charbroiler</span>
-            Burgers & Sandwiches
-        </h2>
-        <div
-            style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            <p style="text-align: center; color: #666; font-size: 0.95rem;">
-                All items served with mayo, lettuce, tomato, onion and pickle on the side. Served with fries.
-                (Gluten-free bun available upon request on chicken sandwich and burgers)
-            </p>
-        </div>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <h3>Baren Haus Burger</h3>
-                <p>Half pound lean ground sirloin on a brioche bun. Add Swiss or cheddar cheese (extra cost)</p>
-            </div>
-            <div class="menu-item">
-                <h3>Black Forest Burger</h3>
-                <p>Half pound burger topped with Black Forest Ham and Swiss cheese.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Mushroom Swiss Burger</h3>
-                <p>Our half pound burger topped with sautéed mushrooms and Swiss cheese.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Grilled Chicken Sandwich</h3>
-                <p>Marinated chicken breast served on a brioche bun.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Steak Sandwich</h3>
-                <p>8oz New York Strip cooked to your liking served on a French roll.</p>
-            </div>
-            <div class="menu-item">
-                <h3>Veggie Burger</h3>
-                <p>A healthy alternative featuring ingredients of a plant-based burger served on a brioche bun with
-                    mayo.</p>
-            </div>
-        </div>
-
-
-        <h2 class="menu-category-title">
-            <span>Premium Selection</span>
-            Steak & Chicken
-        </h2>
-        <div
-            style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            <p style="text-align: center; color: #666; font-size: 0.95rem;">
-                All steak and chicken entrees are served with grilled vegetables, fresh bread, a Haus salad (Ranch, blue
-                cheese, Italian, thousand, balsamic vinaigrette or honey mustard) and your choice of a baked potato,
-                German fries, or French fries
-            </p>
-        </div>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <h3>Chicken</h3>
-                <p>Marinated chicken breast grilled to perfection served with sautéed vegetables, and choice of French
-                    fries, German fries or baked potato.</p>
-            </div>
-            <div class="menu-item">
-                <h3>16oz Rib-Eye Steak</h3>
-                <p>Our ribeye steak, recognized for the marbling that runs throughout the steak slowly melts during the
-                    broiling process and is rubbed with a slightly spicy blend of spices.</p>
-            </div>
-        </div>
-
-
-        <h2 class="menu-category-title">
-            <span>Italian Influence</span>
-            Pasta Classics
-        </h2>
-        <div
-            style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            <p style="text-align: center; color: #666; font-size: 0.95rem;">
-                All pasta is served with fresh bread and Haus salad. (Ranch, blue cheese, Italian, thousand, Balsamic
-                vinaigrette or honey mustard)
-            </p>
-        </div>
-        <div class="menu-grid">
-            <div class="menu-item">
-                <h3>Spaghetti</h3>
-                <p>Choose from: Meat Sauce, Mushroom Sauce, Marinara Sauce, or Myzithra Cheese. Try any two sauces side
-                    by side!</p>
-            </div>
-            <div class="menu-item">
-                <h3>Lasagna</h3>
-                <p>One of our specialties layered with our Haus made meat sauce and layered with parmesan and ricotta
-                    cheese.</p>
-            </div>
-        </div>
-
-
-        <h2 class="menu-category-title">
-            <span>Freshly Baked</span>
-            Stone Oven Pizza
-        </h2>
-        <div
-            style="background: white; padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            <p style="text-align: center; color: #666; font-size: 0.95rem;">
-                10" gluten–free crust or 12" cauliflower crust available on any 12" pizza option at no additional charge
-            </p>
-        </div>
-        <div class="menu-grid">
-
-            <div class="menu-item">
-                <h3>Haus Combo</h3>
-                <p>Italian Sausage, Pepperoni, salami, and mushrooms</p>
-            </div>
-            <div class="menu-item">
-                <h3>Chef Special</h3>
-                <p>Pepperoni, salami, black olives, onions, mushrooms, green pepper and Italian sausage</p>
-            </div>
-            <div class="menu-item">
-                <h3>Baren Haus Special</h3>
-                <p>Canadian Bacon, pepperoni, mushroom, onions, black olives, and Italian Sausage</p>
-            </div>
-
-        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
     </section>
 
     <!-- Beer, Wine & Appetizers Section -->
     <section id="drinks-menu">
+        <div class="section-inner">
 
-        <h2 class="menu-category-title">
-            <span>Refreshing Choices</span>
-            Beer, Wine & Appetizers
-        </h2>
-        <div class="menus-display">
-            <img src="m12.png" alt="Menu Page 1" id="menuImg1"
-                style="max-width: 450px; width: 100%; border: 10px solid #fff; background: #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
-            <img src="m11.png" alt="Menu Page 2" id="menuImg2"
-                style="max-width: 450px; width: 100%; border: 10px solid #fff; background: #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+            <h2 class="menu-category-title">
+                <span>Refreshing Choices</span>
+                Beer, Wine & Appetizers
+            </h2>
+            <div class="menus-display">
+                <img src="m12.png" alt="Menu Page 1" id="menuImg1"
+                    style="max-width: 450px; width: 100%; border: 10px solid #fff; background: #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+                <img src="m11.png" alt="Menu Page 2" id="menuImg2"
+                    style="max-width: 450px; width: 100%; border: 10px solid #fff; background: #fff; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+            </div>
+
+
         </div>
-
-
     </section>
 
     <!-- Gallery Section -->
     <section id="gallery">
-        <h2 class="menu-category-title" style="margin-bottom: 4rem;">
-            <span>Experience</span>
-            Bären Haus
-        </h2>
-        <div class="gallery-grid">
-            <div class="gallery-item wide">
-                <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/2016-07-20-06.16.37-1024x685.jpg"
-                    alt="Bären Haus Exterior">
-                <div class="gallery-overlay">
-                    <h4>The Grand Entrance</h4>
-                    <p>Our historic Leavenworth location</p>
+        <div class="section-inner">
+            <h2 class="menu-category-title" style="margin-bottom: 4rem;">
+                <span>Experience</span>
+                Bären Haus
+            </h2>
+            <div class="gallery-grid">
+                <div class="gallery-item wide">
+                    <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/2016-07-20-06.16.37-1024x685.jpg"
+                        alt="Bären Haus Exterior">
+                    <div class="gallery-overlay">
+                        <h4>The Grand Entrance</h4>
+                        <p>Our historic Leavenworth location</p>
+                    </div>
                 </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/2016-07-20-06.08.45-1024x685.jpg"
-                    alt="Dining Area">
-                <div class="gallery-overlay">
-                    <h4>Traditional Seating</h4>
-                    <p>Warm, rustic atmosphere for the whole family</p>
+                <div class="gallery-item">
+                    <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/2016-07-20-06.08.45-1024x685.jpg"
+                        alt="Dining Area">
+                    <div class="gallery-overlay">
+                        <h4>Traditional Seating</h4>
+                        <p>Warm, rustic atmosphere for the whole family</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="gallery-item">
-                <img src="https://barenhaus.com/wp-content/uploads/2016/08/Baren-Haus-Dinner-1024x683.jpg"
-                    alt="Dinner Service">
-                <div class="gallery-overlay">
-                    <h4>Hearty Feast</h4>
-                    <p>Signature Schnitzels and sausages</p>
+                <div class="gallery-item">
+                    <img src="https://barenhaus.com/wp-content/uploads/2016/08/Baren-Haus-Dinner-1024x683.jpg"
+                        alt="Dinner Service">
+                    <div class="gallery-overlay">
+                        <h4>Hearty Feast</h4>
+                        <p>Signature Schnitzels and sausages</p>
+                    </div>
                 </div>
-            </div>
-            <div class="gallery-item wide">
-                <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/2016-07-20-06.10.00-1024x685.jpg"
-                    alt="Bar Seating">
-                <div class="gallery-overlay">
-                    <h4>The Biergarten</h4>
-                    <p>Authentic German drafts on tap</p>
+                <div class="gallery-item wide">
+                    <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/2016-07-20-06.10.00-1024x685.jpg"
+                        alt="Bar Seating">
+                    <div class="gallery-overlay">
+                        <h4>The Biergarten</h4>
+                        <p>Authentic German drafts on tap</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="gallery-item wide">
-                <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/Baren-Haus-Inside.jpg"
-                    alt="Cozy Atmosphere">
-                <div class="gallery-overlay">
-                    <h4>Cozy Corners</h4>
-                    <p>Perfect for intimate dinners</p>
+                <div class="gallery-item wide">
+                    <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/Baren-Haus-Inside.jpg"
+                        alt="Cozy Atmosphere">
+                    <div class="gallery-overlay">
+                        <h4>Cozy Corners</h4>
+                        <p>Perfect for intimate dinners</p>
+                    </div>
                 </div>
-            </div>
-            <div class="gallery-item">
-                <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/baren-haus-night.jpg"
-                    alt="Bären Haus at Night">
-                <div class="gallery-overlay">
-                    <h4>Bavarian Nights</h4>
-                    <p>Experience the magic of Leavenworth</p>
+                <div class="gallery-item">
+                    <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/baren-haus-night.jpg"
+                        alt="Bären Haus at Night">
+                    <div class="gallery-overlay">
+                        <h4>Bavarian Nights</h4>
+                        <p>Experience the magic of Leavenworth</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1809,73 +1836,62 @@
 
     <!-- Contact Section -->
     <section id="contact">
-        <h2 class="menu-category-title" style="color: #ffd700;">
-            <span>Get in Touch</span>
-            Contact Us
-        </h2>
-        <div class="contact-container">
-            <div class="contact-info-glass">
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <span class="material-symbols-rounded">location_on</span>
+        <div class="section-inner">
+            <h2 class="menu-category-title" style="color: #ffd700;">
+                <span>Get in Touch</span>
+                Contact Us
+            </h2>
+            <div class="contact-container">
+                <div class="contact-info-glass">
+                    <div class="contact-item">
+                        <div>
+                            <h4>Address</h4>
+                            <p>901 Front St<br>Leavenworth, WA 98826<br>United States</p>
+                        </div>
                     </div>
-                    <div>
-                        <h4>Address</h4>
-                        <p>901 Front St<br>Leavenworth, WA 98826<br>United States</p>
+                    <div class="contact-item">
+                        <div>
+                            <h4>Phone</h4>
+                            <p><a href="tel:+15095484535">+1 509-548-4535</a></p>
+                        </div>
                     </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <span class="material-symbols-rounded">call</span>
+                    <div class="contact-item">
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:jet2night@gmail.com">jet2night@gmail.com</a></p>
+                        </div>
                     </div>
-                    <div>
-                        <h4>Phone</h4>
-                        <p><a href="tel:+15095484535">+1 509-548-4535</a></p>
+                    <div class="contact-item">
+                        <div>
+                            <h4>Social Media</h4>
+                            <p><a href="https://www.facebook.com/baren.haus1/" target="_blank">Follow us on
+                                    Facebook</a></p>
+                        </div>
                     </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <span class="material-symbols-rounded">mail</span>
-                    </div>
-                    <div>
-                        <h4>Email</h4>
-                        <p><a href="mailto:jet2night@gmail.com">jet2night@gmail.com</a></p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-item-icon">
-                        <span class="material-symbols-rounded">share</span>
-                    </div>
-                    <div>
-                        <h4>Social Media</h4>
-                        <p><a href="https://www.facebook.com/baren.haus1/" target="_blank">Follow us on
-                                Facebook</a></p>
+                    <div class="contact-item">
+                        <div>
+                            <h4>Our Hours</h4>
+                            <p>Mon - Thu: 11:30 AM - 8:00 PM<br>
+                                Fri - Sat: 11:00 AM - 9:00 PM<br>
+                                Sunday: 11:00 AM - 8:00 PM</p>
+                        </div>
                     </div>
                 </div>
-                <div class="contact-item">
-                    <div class="contact-item-icon" style="background: rgba(255, 215, 0, 0.2); border-color: #ffd700;">
-                        <span class="material-symbols-rounded" style="animation: pulse 2s infinite;">music_note</span>
-                    </div>
-                    <div>
-                        <h4>Live Music</h4>
-                        <p>Join us every weekend for live traditional German music and entertainment!</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="contact-form-glass">
-                <h4 style="color: #ffd700; margin-bottom: 2rem; font-family: 'Cinzel', serif; font-size: 1.5rem;">
-                    Send
-                    us
-                    a message</h4>
-                <div class="contact-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                    <input type="text" placeholder="Your Name" required>
-                    <input type="email" placeholder="Your Email" required>
+                <div class="contact-form-glass">
+                    <h4 style="color: #ffd700; margin-bottom: 1.5rem; font-family: 'Cinzel', serif; font-size: 1.5rem;">
+                        Send
+                        us
+                        a message</h4>
+                    <div class="contact-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <input type="tel" placeholder="Phone Number">
+                    <textarea rows="5"
+                        placeholder="Your Message (Inquiries about large groups, catering, or special events welcome)"></textarea>
+                    <button type="submit">Send Message</button>
                 </div>
-                <input type="tel" placeholder="Phone Number">
-                <textarea rows="5"
-                    placeholder="Your Message (Inquiries about large groups, catering, or special events welcome)"></textarea>
-                <button type="submit">Send Message</button>
             </div>
         </div>
     </section>
@@ -1884,9 +1900,10 @@
     <footer>
         <div class="footer-container">
             <!-- Column 1: Brand -->
-            <div class="footer-column">
+            <div class="footer-column"
+                style="display: flex; flex-direction: column; align-items: center; text-align: center;">
                 <img src="https://www.barenhaus.com/wp-content/uploads/2016/08/Baren-Haus-Logo-3-2.png"
-                    alt="Bären Haus Logo" style="max-width: 180px; margin-bottom: 1.5rem; filter: brightness(1.2);">
+                    alt="Bären Haus Logo" style="max-width: 120px; margin-bottom: 1.2rem; filter: brightness(1.2);">
                 <p>Authentic German Cuisine & Beer House in the heart of Leavenworth since 1980. Experience the
                     true
                     warmth of Bavarian hospitality.</p>
@@ -1914,51 +1931,10 @@
                 </div>
             </div>
 
-            <!-- Column 2: Quick Links -->
-            <div class="footer-column">
-                <h4>Explore</h4>
-                <ul>
-                    <li><a href="#home"><span class="material-symbols-rounded" style="font-size: 18px;">home</span>
-                            Home</a></li>
-                    <li><a href="#main-menu"><span class="material-symbols-rounded"
-                                style="font-size: 18px;">menu_book</span> Menu</a></li>
-                    <li><a href="#drinks-menu"><span class="material-symbols-rounded"
-                                style="font-size: 18px;">local_bar</span> Drinks</a></li>
-                    <li><a href="#gallery"><span class="material-symbols-rounded"
-                                style="font-size: 18px;">gallery_thumbnail</span> Gallery</a></li>
-                    <li><a href="#contact"><span class="material-symbols-rounded"
-                                style="font-size: 18px;">contact_support</span> Contact</a></li>
-                </ul>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Bären Haus. All rights reserved. | Leavenworth's Premier German Restaurant</p>
+                <p style="margin-top: 0.2rem;">Dine-in • Takeaway • Large Group Reservations Available</p>
             </div>
-
-            <!-- Column 3: Contact -->
-            <div class="footer-column">
-                <h4>Find Us</h4>
-                <ul>
-                    <li><a href="#"><span class="material-symbols-rounded" style="font-size: 18px;">location_on</span>
-                            901 Front St, Leavenworth, WA</a></li>
-                    <li><a href="tel:+15095484535"><span class="material-symbols-rounded"
-                                style="font-size: 18px;">call</span> +1 509-548-4535</a></li>
-                    <li><a href="mailto:jet2night@gmail.com"><span class="material-symbols-rounded"
-                                style="font-size: 18px;">mail</span> jet2night@gmail.com</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 4: Hours -->
-            <div class="footer-column">
-                <h4>Hours</h4>
-                <p><strong>Mon - Thu:</strong> 11:30 AM - 8:00 PM</p>
-                <p><strong>Fri - Sat:</strong> 11:00 AM - 9:00 PM</p>
-                <p><strong>Sunday:</strong> 11:00 AM - 8:00 PM</p>
-                <p style="color: #ffd700; font-style: italic; font-size: 0.85rem;">*Hours may vary during
-                    holidays</p>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2024 Bären Haus. All rights reserved. | Leavenworth's Premier German Restaurant</p>
-            <p style="margin-top: 0.5rem;">Dine-in • Takeaway • Large Group Reservations Available</p>
-        </div>
     </footer>
 
     <script>
