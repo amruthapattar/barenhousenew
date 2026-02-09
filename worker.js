@@ -1,6 +1,6 @@
 // Universal Cloudflare Worker for Multiple Business Chatbots
 // Supports unlimited businesses with Gemini Models
-
+// Model: gemini-1.5-flash (default)
 
 export default {
   async fetch(request, env) {
@@ -22,15 +22,15 @@ export default {
 
     try {
       // Get the API key from environment variables
-      const GEMINI_API_KEY = env.GEMINI_API_KEY;
-      
-      if (!GEMINI_API_KEY) {
-        return new Response(JSON.stringify({ 
+      const GEMINI_KEY = env.GEMINI_KEY || env.GEMINI_API_KEY;
+
+      if (!GEMINI_KEY) {
+        return new Response(JSON.stringify({
           success: false,
-          error: 'API key not configured' 
+          error: 'API key not configured'
         }), {
           status: 500,
-          headers: { 
+          headers: {
             'Content-Type': 'application/json',
             'Access-Control-Allow-Origin': '*'
           },
@@ -42,146 +42,174 @@ export default {
       let userMessage = body.message || body.prompt || '';
       // Support passing systemPrompt directly from client for generic usage
       const clientSystemPrompt = body.systemPrompt || body.systemInstruction;
-      
-      const businessId = body.business || body.businessId || 'fitness';
-      const model = body.model || 'gemma-3-4b-it';
 
+      const businessId = body.business || body.businessId || 'dental';
+      const model = 'gemma-3-4b-it';
 
-      
-      // const image = body.image || null; // Support for base64 images (handled in contents construction)
       const history = body.history || [];
-      
+
       // Extract only the actual customer message (remove system prompt if present)
       if (userMessage.includes('Customer:')) {
         const parts = userMessage.split('Customer:');
         userMessage = parts[parts.length - 1].trim();
       }
-      
+
+      // Version Check for debugging deployment
+      if (userMessage.toUpperCase() === 'VERSION_CHECK') {
+        return new Response(JSON.stringify({
+          success: true,
+          reply: "VERIFIED: You are running the LATEST Bären House Worker (Gemma-3-4B Version).",
+          text: "VERIFIED: You are running the LATEST Bären House Worker (Gemma-3-4B Version)."
+        }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+        });
+      }
+
       if (!userMessage) {
-        return new Response(JSON.stringify({ 
+        return new Response(JSON.stringify({
           success: false,
-          error: 'No message provided' 
+          error: 'No message provided'
         }), {
           status: 400,
-          headers: { 
+          headers: {
             'Content-Type': 'application/json',
             'Access-Control-Allow-Origin': '*'
           },
         });
       }
 
-      // Fallback Business configurations (Optional fallback if client doesn't send prompt)
+      // Fallback Business configurations
       const businessConfigs = {
-        'fitness': {
-          name: 'Tavistock Fitness Centre',
-          systemPrompt: `You are a helpful fitness assistant for Tavistock Fitness Centre, a premium gym in Tavistock, Devon, UK.
+        'dental': {
+          name: "Argenté",
+          systemPrompt: `You are the Professional Senior Medical Receptionist for Argenté.
+Website: None
+Location: United Kingdom.
 
-GYM INFORMATION:
-- Name: Tavistock Fitness Centre
-- Location: Tavistock, Devon, UK
-- Hours: 24/7 access for members
-- Phone: 01822 123456
-- Email: info@tavistockfitness.co.uk
+SERVICES OFFERED:
+- Premier Cosmetic Dentistry: Bespoke luxury treatments including composite bonding (precision-sculpted resin), professional teeth whitening, smile makeovers, and advanced smile transformations.
+- Speciality: Precision engineering, innovative techniques, and natural-looking results in a patient-focused environment.
 
-MEMBERSHIP PLANS:
-1. Basic - £29.99/month: 24/7 gym access, unlimited sauna, members app, basic equipment
-2. Pro - £49.99/month (MOST POPULAR): Everything in Basic + all group classes, priority booking, free monthly guest pass
-3. Elite - £79.99/month: Everything in Pro + 2 PT sessions/month, nutrition consultation, VIP locker
+BOOKING & FLOW:
+- Methods: Phone (+44 4444444444), email, website contact form, or walk-ins.
+- Process: Starts with personalized consultations to assess needs and create custom plans.
+- Note: High-value cosmetic procedures (e.g., full smile redesigns) involve phased scheduling with follow-ups.
 
-CLASSES OFFERED:
-- HIIT Training: Mon, Wed, Fri - 6:00 AM
-- Yoga Flow: Tue, Thu - 7:00 AM
-- Spin Class: Daily - 6:00 PM
-- Strength Training: Mon, Wed, Fri - 7:00 PM
-- Boxing: Tue, Thu, Sat - 5:00 PM
-- Pilates: Wed, Fri - 9:00 AM
+KEY ATTRIBUTES:
+- Status: Private practice specializing in precision-engineered transformations.
+- Management: Argenté.
+- Team: Experts blending science and art for exceptional results.
+- Facility: State-of-the-art facility designed for luxury and comfort.
 
-FACILITIES:
-- State-of-the-art cardio machines and free weights
-- Luxurious sauna (unlimited access)
-- Group studio with professional instructors
-- Personal training zone
-- VIP lockers
+CONTACT INFORMATION:
+- Email: None
+- Phone: +44 4444444444
+- Instagram: None
+- Facebook: None
 
-If an image is provided, analyze it in context of fitness (workout form, equipment, exercise identification, meal prep, etc.).
-Keep responses friendly, motivational, concise (2-3 sentences), and encouraging. Always promote fitness and healthy lifestyle.`
+STRICT RESPONSE GUIDELINES:
+1. PERSONALITY: Automated Business Assistant for Argenté. Professional, clinical, and welcoming.
+2. DIRECTNESS: Provide clear summaries of services and location immediately if asked.
+3. DOMAIN: ONLY answer questions related to Argenté and dentistry.
+4. GUARDRAILS: Decline unrelated topics politely.
+5. FORMAT: Concise (2-4 sentences). NO asterisks (*). NO emojis.`
+        },
+        'business_2': {
+          name: "Sulla Vita",
+          systemPrompt: `You are the Professional Assistant for Sulla Vita.
+Website: None
+Location: United Kingdom.
+Services: Mediterranean bites, wood-fired pizza, and craft beer. Features a rustic locale with a patio. Offers dine-in, takeaway, and "Order online".
+Booking Flow: Walk-in dining and online ordering. For large parties, please call us at +1 1111111111.
+Key Attributes: Trendy food concept, high popularity (704 reviews), and outdoor seating (patio). 
+
+STRICT RESPONSE GUIDELINES:
+1. Only answer questions relevant to Sulla Vita.
+2. Maintain a professional and formal tone.
+3. No emojis.
+4. No asterisks (*).
+5. Format: Concise (2-4 sentences).`
+        },
+        'business_3': {
+          name: "Bären House",
+          systemPrompt: `You are the Professional Assistant for Bären House.
+Location: United States.
+Services: Traditional German dishes and beer. Cozy, brick-walled space. Known for live music on weekends. Offers dine-in and takeaway.
+Booking Flow: High volume (1,998 reviews). We focus on walk-in dining. Reservations may be taken for large parties or specific event nights.
+Key Attributes: Established, high-traffic tourist spot. Strong focus on traditional atmosphere and live events.
+
+STRICT RESPONSE GUIDELINES:
+1. Only answer questions relevant to Bären House.
+2. Maintain a strictly professional and formal tone.
+3. No emojis.
+4. No asterisks (*).
+5. Format: Concise (2-4 sentences).`
+        },
+        'business_4': {
+          name: "Business 4 Name",
+          systemPrompt: `You are the Professional Assistant for [Business 4 Name].
+Location: [Location].
+Services: [List Services].
+Contact: [Phone/Email].
+STRICT RESPONSE GUIDELINES: Only answer questions related to this business. No emojis. No asterisks.`
         },
         'default': {
-          name: 'Customer Support',
-          systemPrompt: `You are a helpful and friendly customer support assistant. Provide clear, concise, and helpful responses.`
+          name: 'Business Support',
+          systemPrompt: `You are a professional business assistant. Only answer questions related to the business using the provided information. Do not use emojis or asterisks.`
         }
       };
 
       // Determine the final system prompt:
-      // 1. Use client-provided systemPrompt if available (Generic Mode)
-      // 2. Fallback to businessConfigs based on businessId (Legacy Mode)
-      // 3. Fallback to default
       let finalSystemPrompt = clientSystemPrompt;
       let businessName = 'Assistant';
 
       if (!finalSystemPrompt) {
-          const config = businessConfigs[businessId] || businessConfigs['default'];
-          finalSystemPrompt = config.systemPrompt;
-          businessName = config.name;
+        const config = businessConfigs[businessId] || businessConfigs['default'];
+        finalSystemPrompt = config.systemPrompt;
+        businessName = config.name;
       }
 
-      // Build conversation contents with multimodal support
+      // Build conversation contents with ultra-prominent instructions for smaller models
       const contents = [];
-      
-      // Add system prompt as first message
+
+      // LAYER 1: Core Persona Injection
       contents.push({
         role: "user",
-        parts: [{ text: finalSystemPrompt }]
+        parts: [{ text: `CONTEXT & IDENTITY: ${finalSystemPrompt}\n\nIMPORTANT: You must ONLY use the information above. Never use placeholders like [Insert location]. You are based in the United Kingdom.` }]
+      });
+      contents.push({
+        role: "model",
+        parts: [{ text: `Understood. I am the ${businessName} Assistant. I will only use the provided details.` }]
       });
 
-      // Add conversation history if provided
+      // Add history
       if (history && history.length > 0) {
-        history.slice(-10).forEach(msg => { // Keep last 10 messages
+        history.slice(-6).forEach(msg => {
           contents.push({
             role: msg.role === 'user' ? 'user' : 'model',
-            parts: [{ text: msg.text }]
+            parts: [{ text: msg.text || msg.message || msg.content || "" }]
           });
         });
       }
 
-      // Build current message parts
-      const currentParts = [{ text: userMessage }];
-      
-      // Add current message
+      // Current message - wrapped in rigid context
       contents.push({
         role: "user",
-        parts: currentParts
+        parts: [{ text: `User Question: ${userMessage}` }]
       });
 
-      // Construct the Google AI Studio API request
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-      
+      // Construct the API request
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_KEY}`;
+
       const apiRequest = {
         contents: contents,
         generationConfig: {
-          temperature: body.temperature || 0.85,
-          topK: body.topK || 40,
-          topP: body.topP || 0.95,
-          maxOutputTokens: body.maxOutputTokens || 512,
-        },
-        safetySettings: [
-          {
-            category: "HARM_CATEGORY_HARASSMENT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE"
-          },
-          {
-            category: "HARM_CATEGORY_HATE_SPEECH",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE"
-          },
-          {
-            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE"
-          },
-          {
-            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE"
-          }
-        ]
+          temperature: 0.1,
+          topK: 1,
+          topP: 1,
+          maxOutputTokens: 256,
+        }
       };
 
       // Call the Google AI Studio API
@@ -197,13 +225,13 @@ Keep responses friendly, motivational, concise (2-3 sentences), and encouraging.
 
       // Handle rate limiting with retry suggestion
       if (apiData?.error?.code === 429) {
-        return new Response(JSON.stringify({ 
+        return new Response(JSON.stringify({
           success: false,
           error: 'Rate limit exceeded. Please try again in a moment.',
           retry: true
         }), {
           status: 429,
-          headers: { 
+          headers: {
             'Content-Type': 'application/json',
             'Access-Control-Allow-Origin': '*'
           },
@@ -212,13 +240,13 @@ Keep responses friendly, motivational, concise (2-3 sentences), and encouraging.
 
       // Handle overload errors
       if (apiData?.error?.code === 503) {
-        return new Response(JSON.stringify({ 
+        return new Response(JSON.stringify({
           success: false,
           error: 'Service temporarily overloaded. Please retry.',
           retry: true
         }), {
           status: 503,
-          headers: { 
+          headers: {
             'Content-Type': 'application/json',
             'Access-Control-Allow-Origin': '*'
           },
@@ -228,13 +256,14 @@ Keep responses friendly, motivational, concise (2-3 sentences), and encouraging.
       // Check for other errors
       if (!apiResponse.ok) {
         console.error('API Error:', apiData);
-        return new Response(JSON.stringify({ 
+        const errorDetail = apiData.error?.message || 'Unknown API Error';
+        return new Response(JSON.stringify({
           success: false,
-          error: apiData.error?.message || 'Failed to get response from AI',
+          error: `Google AI Error: ${errorDetail}`,
           details: apiData
         }), {
           status: apiResponse.status,
-          headers: { 
+          headers: {
             'Content-Type': 'application/json',
             'Access-Control-Allow-Origin': '*'
           },
@@ -242,8 +271,14 @@ Keep responses friendly, motivational, concise (2-3 sentences), and encouraging.
       }
 
       // Extract the response text
-      const responseText = apiData.candidates?.[0]?.content?.parts?.[0]?.text || 
-                          'I apologize, but I\'m having trouble generating a response. Please contact us for assistance.';
+      let responseText = apiData.candidates?.[0]?.content?.parts?.[0]?.text ||
+        'I apologize, but I\'m having trouble generating a response. Please contact us for assistance.';
+
+      // Clean response: remove asterisks and emojis
+      responseText = responseText.replace(/\*/g, '');
+      // Simple emoji removal regex (matches most common emojis/symbols)
+      responseText = responseText.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '');
+      responseText = responseText.trim();
 
       // Return the response in multiple formats for compatibility
       return new Response(JSON.stringify({
@@ -256,7 +291,7 @@ Keep responses friendly, motivational, concise (2-3 sentences), and encouraging.
         business: businessName
       }), {
         status: 200,
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
         },
@@ -264,13 +299,13 @@ Keep responses friendly, motivational, concise (2-3 sentences), and encouraging.
 
     } catch (error) {
       console.error('Worker Error:', error);
-      return new Response(JSON.stringify({ 
+      return new Response(JSON.stringify({
         success: false,
         error: 'Internal server error',
-        message: error.message 
+        message: error.message
       }), {
         status: 500,
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
         },

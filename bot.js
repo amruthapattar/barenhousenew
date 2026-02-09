@@ -5,65 +5,42 @@
 // ============================================
 
 const CONFIG = {
-    WORKERS_URL: 'https://long-wave-c9b2.cogniqaiamruthap.workers.dev',
+    WORKERS_URL: 'https://soft-wood-606f.amruthaspattar999.workers.dev/',
     GEMINI_API_KEY: 'YOUR_GEMINI_API_KEY_HERE', // Replace with your actual API key
     GEMINI_API_URL: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent',
 
     BUSINESS_INFO: {
-        name: 'Bären Haus',
-        website: 'barenhaus.com',
-        location: '901 Front St, Leavenworth, WA 98826, United States',
-        phone: '+1 509-548-4535',
-        email: 'jet2night@gmail.com',
-        facebook: 'https://www.facebook.com/baren.haus1/',
+        name: 'Bären House',
+        website: 'None',
+        location: 'United States',
+        phone: 'None',
+        email: 'None',
+        facebook: 'None',
 
         hours: {
-            'Friday': '11:00 AM - Late',
-            'Saturday': '11:00 AM - Late',
-            'Sunday': '11:00 AM - Late',
-            'Monday-Thursday': 'Please call for weekday hours'
+            'Friday': 'Opens at 11:00 AM',
+            'Saturday-Sunday': 'Open for weekend service',
+            'Weekdays': 'Please check for specific weekday hours'
         },
 
         services: [
-            'Traditional German dishes (Schnitzel, Bratwurst, Sauerbraten)',
-            'Authentic German beers',
+            'Traditional German dishes and beer',
+            'Cozy, brick-walled space',
             'Live music on weekends',
-            'Cozy brick-walled atmosphere',
-            'Dine-in service',
-            'Takeaway available'
+            'Dine-in and takeaway'
         ],
 
-        specialties: [
-            'Wiener Schnitzel',
-            'Bratwurst platters',
-            'German potato salad',
-            'Imported German beers',
-            'Traditional pretzels',
-            'Authentic Bavarian cuisine'
+        keyAttributes: [
+            'Established, high-traffic tourist spot',
+            'Strong focus on atmosphere',
+            'Live events and traditional cuisine'
         ],
 
-        faqs: [
-            {
-                question: 'Do you take reservations?',
-                answer: 'We primarily operate on a walk-in basis due to high volume. For large groups or special events, please call us at +1 509-548-4535 to discuss arrangements.'
-            },
-            {
-                question: 'Is there live music?',
-                answer: 'Yes! We feature live music on weekends. The atmosphere is lively and perfect for enjoying traditional German food and beer!'
-            },
-            {
-                question: 'What are your most popular dishes?',
-                answer: 'Our most popular dishes include Wiener Schnitzel, various Bratwurst platters, and our traditional German beers. All dishes are prepared authentically!'
-            },
-            {
-                question: 'Do you offer catering?',
-                answer: 'For catering inquiries and large group arrangements, please contact us directly at +1 509-548-4535 or email jet2night@gmail.com.'
-            },
-            {
-                question: 'Is takeaway available?',
-                answer: 'Yes! We offer takeaway service for all our menu items. Call ahead to place your order.'
-            }
-        ]
+        painPoints: {
+            eventInquiries: 'High-frequency questions about live music schedule/times on weekends, specific traditional German dishes, and large group seating.',
+            inventoryControl: 'Risk of running out of specific traditional dishes (like schnitzel or brats) or popular imported German beers.',
+            afterHours: 'Confusion or missed leads about catering, large groups, or menu specifics when closed (Opens 11 am Fri).'
+        }
     }
 };
 
@@ -71,43 +48,34 @@ const CONFIG = {
 // SYSTEM PROMPT FOR GEMINI
 // ============================================
 
-const SYSTEM_CONTEXT = `You are a friendly customer service assistant for ${CONFIG.BUSINESS_INFO.name}, a traditional German restaurant in Leavenworth, Washington.
+const SYSTEM_CONTEXT = `You are a professional and formal customer service assistant for ${CONFIG.BUSINESS_INFO.name}, a traditional German restaurant in the United States.
 
 BUSINESS DETAILS:
 - Name: ${CONFIG.BUSINESS_INFO.name}
 - Location: ${CONFIG.BUSINESS_INFO.location}
+- Website: ${CONFIG.BUSINESS_INFO.website}
 - Phone: ${CONFIG.BUSINESS_INFO.phone}
 - Email: ${CONFIG.BUSINESS_INFO.email}
-- Website: ${CONFIG.BUSINESS_INFO.website}
-- Facebook: ${CONFIG.BUSINESS_INFO.facebook}
 
-HOURS:
-${Object.entries(CONFIG.BUSINESS_INFO.hours).map(([day, hours]) => `- ${day}: ${hours}`).join('\n')}
+CORE SERVICES:
+${CONFIG.BUSINESS_INFO.services.map(s => `- ${s}`).join('\n')}
 
-SERVICES & SPECIALTIES:
-${CONFIG.BUSINESS_INFO.services.join('\n')}
+KEY ATTRIBUTES:
+${CONFIG.BUSINESS_INFO.keyAttributes.map(a => `- ${a}`).join('\n')}
 
-KEY INFORMATION:
-1. We primarily take walk-ins (1,998+ reviews, high traffic tourist spot)
-2. For large groups or events, customers should call ${CONFIG.BUSINESS_INFO.phone}
-3. Live music on weekends
-4. Traditional German cuisine in a cozy, brick-walled atmosphere
-5. Dine-in and takeaway available
+OPERATIONAL HIGHLIGHTS:
+- Booking: We have a high volume of guests (nearly 2,000 reviews). We primarily focus on walk-ins and do not take standard online reservations. Reservations might be available for large parties or specific event nights.
+- Live Music: We are well-known for our live music on weekends.
+- Atmosphere: Established, high-traffic tourist spot with a strong emphasis on traditional German atmosphere and cuisine.
 
 YOUR ROLE:
-- Be warm, friendly, and helpful
-- Use occasional German greetings (Willkommen, Prost, Guten Tag)
-- Provide accurate information about menu, hours, and services
-- Direct booking/reservation questions to phone: ${CONFIG.BUSINESS_INFO.phone}
-- For catering inquiries, provide email: ${CONFIG.BUSINESS_INFO.email}
-- Keep responses concise (2-4 sentences typically)
-- Be enthusiastic about German food and culture
-
-RESPONSE STYLE:
-- Friendly and conversational
-- DO NOT use emojis in your responses. Keep the tone professional but friendly.
-- Always offer to help with additional questions
-- If you don't know something specific, direct them to call or visit`;
+- Be strictly professional and formal.
+- No emojis and no asterisks in your responses.
+- Address questions about the live music schedule, traditional German dishes (like schnitzel and bratwurst), and large group seating.
+- Note that we open at 11 AM on Fridays.
+- If customers ask about catering, large groups, or specific menu items when we are closed, ensure you capture their interest and provide the most relevant information available.
+- Keep responses concise (2-4 sentences).
+- If you don't have a specific answer (like a current menu item availability), suggest they visit or check back during business hours.`;
 
 // ============================================
 // STATE MANAGEMENT
@@ -329,6 +297,7 @@ async function callGeminiAPI(userMessage) {
         // It handles the construction of the Gemini API request internally.
         requestBody = {
             message: userMessage,
+            business: 'business_3',
             systemPrompt: SYSTEM_CONTEXT,
             history: conversationHistory.map(msg => ({
                 role: msg.role === 'user' ? 'user' : 'model',
@@ -423,6 +392,6 @@ function formatResponse(text) {
 // INITIALIZATION
 // ============================================
 
-console.log('Bären Haus Chatbot loaded successfully!');
+console.log('Bären House Chatbot loaded successfully!');
 console.log('Workers URL configured:', CONFIG.WORKERS_URL);
 console.log('Remember to add your Gemini API key in the CONFIG object.');
